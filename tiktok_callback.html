@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok connected - Content Studio Publish</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>TikTok login</h1>
+<p id="msg">Reading the login result...</p>
+<p><textarea id="code" rows="3" cols="60" readonly style="display:none"></textarea></p>
+<p>Copy the whole line above and paste it into the terminal where <code>tiktok_auth</code> is waiting. This page sends
+nothing anywhere; the code works once and only for a few minutes.</p>
+<script>
+const q = new URLSearchParams(location.search);
+const m = document.getElementById('msg'), c = document.getElementById('code');
+if (q.get('error')) m.textContent = 'TikTok returned an error: ' + q.get('error') + ' ' + (q.get('error_description') || '');
+else if (q.get('code')) { m.textContent = 'Login done. Your one-time code:'; c.style.display = ''; c.value = location.href; c.select(); }
+else m.textContent = 'No code in this address.';
+</script>
+<p><a href="index.html">Home</a></p>
+</body></html>
