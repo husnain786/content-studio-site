@@ -4,11 +4,17 @@
 <h1>TikTok login</h1>
 <p id="msg">Reading the login result...</p>
 <p><textarea id="code" rows="3" cols="60" readonly style="display:none"></textarea></p>
-<p>Copy the whole line above and paste it into the terminal where <code>tiktok_auth</code> is waiting. This page sends
-nothing anywhere; the code works once and only for a few minutes.</p>
+<p>If the login started from the Content Studio dashboard, this page passes the code straight back to the dashboard
+running on your own computer (localhost). Otherwise copy the whole line above and paste it into the terminal where
+<code>tiktok_auth</code> is waiting. The code is sent to no other place; it works once and only for a few minutes.</p>
 <script>
 const q = new URLSearchParams(location.search);
 const m = document.getElementById('msg'), c = document.getElementById('code');
+// Login started from the dashboard ("Connect TikTok", state "cs."): hand the result back to the dashboard on this computer.
+if ((q.get('state') || '').startsWith('cs.')) {
+  m.textContent = 'Returning to your dashboard...';
+  location.replace('http://localhost:8080/social/tiktok/callback/' + location.search);
+} else
 if (q.get('error')) m.textContent = 'TikTok returned an error: ' + q.get('error') + ' ' + (q.get('error_description') || '');
 else if (q.get('code')) { m.textContent = 'Login done. Your one-time code:'; c.style.display = ''; c.value = location.href; c.select(); }
 else m.textContent = 'No code in this address.';
